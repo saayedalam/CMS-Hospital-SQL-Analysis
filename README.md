@@ -7,14 +7,14 @@
 
 This project explores the landscape of U.S. hospitals registered with Medicare, focusing on hospital type, ownership, emergency services, and quality ratings. It uses SQL for data analysis and Tableau for interactive visualization.
 
-Data was sourced from the official CMS Hospital General Information dataset and transformed into a 5-dashboard Tableau story designed to answer real-world stakeholder questions about healthcare access and infrastructure.
+Data was sourced from the official CMS Hospital General Information dataset and transformed into a five-dashboard Tableau story covering hospital distribution, reported emergency services, ownership, and quality ratings.
 
 ---
 
 ## 📌 Project Goals
 
-- Analyze the availability and quality of hospital infrastructure across all U.S. states and territories
-- Identify gaps in emergency service coverage and geographic disparities
+- Analyze hospital distribution and reported quality ratings across U.S. states and territories
+- Compare reported emergency service availability by state and hospital type
 - Understand how hospital type and ownership interact
 - Translate raw federal data into an interactive, stakeholder-friendly format
 
@@ -42,7 +42,7 @@ Using PostgreSQL, the dataset was explored and aggregated to prepare it for visu
 - Hospital counts by state, type, and ownership
 - Emergency service distribution across regions
 - Grouped quality ratings by geography
-- State-level deviation from the national average
+- State-level deviation from the mean count across states and territories
 
 📘 **Explore the full SQL notebook with 28 interview-ready queries and explanations:**  
 🔗 [View the SQL Analysis Notebook](https://nbviewer.org/github/saayedalam/CMS-Hospital-SQL-Analysis/blob/cac15c757c06c62a16c2d769a65e05b3765a21d1/notebooks/02_sql_analysis.ipynb)
@@ -60,7 +60,7 @@ Using PostgreSQL, the dataset was explored and aggregated to prepare it for visu
    State-level summary of hospital numbers and average CMS quality ratings.
 
 2. **Hospital Counts and Emergency Services by State**  
-   Visual ranking of states by emergency hospital capacity.
+   Compares hospital counts with the count and percentage reporting emergency services.
 
 3. **Hospital Counts by Type and Ownership**  
    A matrix view comparing ownership types (e.g., government, private) across hospital facility types.
@@ -69,16 +69,16 @@ Using PostgreSQL, the dataset was explored and aggregated to prepare it for visu
    Shows the distribution of hospital types across all U.S. states.
 
 5. **Emergency Hospital Counts and Deviation by State**  
-   A diverging bar chart showing which states are above or below the national average in emergency hospitals.
+   Compares each state's count of hospitals reporting emergency services with the average count across states and territories.
 
 ---
 
 ## 🔍 Key Insights
 
-- Texas and California have the highest number of Medicare-registered hospitals, but their emergency coverage varies widely.
-- Rural and tribal hospitals are significantly less likely to offer emergency services.
-- Private non-profit hospitals dominate most facility types, while government-run hospitals are concentrated in psychiatric and critical access care.
-- Some states, like New York and Massachusetts, exceed the national average in emergency access, while others fall far below.
+- Texas, California, and Florida have the largest counts of hospitals reporting emergency services: **383**, **289**, and **183**, respectively.
+- **97.2% of Critical Access Hospitals** and **91.4% of Acute Care Hospitals** report emergency services in this dataset.
+- Reported emergency-service availability is lower among **Children's Hospitals (58.5%)** and **Psychiatric Hospitals (13.4%)**.
+- Voluntary non-profit private ownership is the largest category among Acute Care, Children's, and Critical Access Hospitals; proprietary ownership is the largest category among Psychiatric Hospitals.
 
 ---
 
@@ -96,17 +96,28 @@ Using PostgreSQL, the dataset was explored and aggregated to prepare it for visu
 ```
 project-root/
 │
-├── data/               # Cleaned & scaffolded datasets (CSV)
-├── images/             # Project visuals, GitHub icon, Tableau screenshots
-├── notebooks/          # (Optional) SQL analysis scripts or Python scaffolding
-├── dashboards/         # Tableau TWB or TWBX files (if exported)
+├── dashboards/         # Packaged Tableau workbook
+├── data/               # Raw, processed, and dashboard-ready CSV files
+├── images/             # Project visual
+├── notebooks/          # Data loading, cleaning, SQL analysis, and exports
+├── sql/                # PostgreSQL table-creation script
 ├── README.md           # This file
-└── requirements.txt    # (Optional, for Python environment)
+└── requirements.txt    # Python dependencies
 ```
+
+---
+
+## ⚠️ Limitations
+
+- This is a descriptive analysis of a CMS dataset snapshot; it does not measure causal relationships.
+- Hospital counts do not represent bed capacity, service volume, travel distance, or population-level healthcare access.
+- State comparisons are not adjusted for population size or demographic differences.
+- Percentage differences are descriptive and were not evaluated with statistical significance tests.
+- Missing quality ratings can affect comparisons across states, hospital types, and ownership categories.
 
 ---
 
 ## 💬 Contact
 
-Created by [Saayed Alam](https://www.linkedin.com/in/saayed-alam)  
-📫 Reach out via GitHub or LinkedIn for questions or collaboration!
+Created by **Saayed Alam**
+[Portfolio](https://saayedalam.me) · [LinkedIn](https://www.linkedin.com/in/saayedalam) · [GitHub](https://github.com/saayedalam)
